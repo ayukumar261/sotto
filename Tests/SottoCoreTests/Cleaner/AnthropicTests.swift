@@ -25,6 +25,16 @@ extension NetworkTests {
             #expect(messages == [["role": "user", "content": expected]])
         }
 
+        @Test("Sends the same prompt that the eval reads from Evals/prompt.txt")
+        func sharedPrompt() throws {
+            // Climb from this file to the project folder
+            var root = URL(fileURLWithPath: #filePath)
+            for _ in 0..<4 { root.deleteLastPathComponent() }
+
+            let prompt = try String(contentsOf: root.appendingPathComponent("Evals/prompt.txt"), encoding: .utf8)
+            #expect(prompt.trimmingCharacters(in: .newlines) == Anthropic.system)
+        }
+
         @Test(
             "Lets longer transcripts use more output tokens, within limits",
             arguments: [(10, 256), (1000, 1000), (20000, 8192)]
