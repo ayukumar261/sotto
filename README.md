@@ -75,4 +75,10 @@ The mean of three runs on December 21, 2026. Pasting each transcript unchanged s
 | Claude Haiku 5.5 | 83.3%, 697 ms | 90.7%, 778 ms |
 | Claude Haiku 4.5 | 88.0%, 683 ms | 88.7%, 3119 ms |
 
+### Graphs
+
+![Graph 1](Resources/graph-1.webp)
+
+![Graph 2](Resources/graph-2.webp)
+
 Sotto uses Claude Sonnet 5.5 with thinking on.
