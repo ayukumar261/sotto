@@ -11,8 +11,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Builds Sotto's parts at launch and connects them.
     func applicationDidFinishLaunching(_: Notification) {
-        // Appear in the Dock
+        // Appear in the Dock, with a main menu for standard shortcuts
         NSApp.setActivationPolicy(.regular)
+        NSApp.mainMenu = MainMenu.make(onSettings: { [weak self] in self?.showSettings() })
 
         // Create the parts
         let permissions = Permissions(keyboard: keyboard)
