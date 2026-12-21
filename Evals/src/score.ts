@@ -52,6 +52,11 @@ export function validate(expected: Expected): void {
     throw new Error("Expected an array of nonempty strings in expected.output.");
   }
 
+  // Keep each answer on one line
+  if (expected.output.some((answer) => /[\r\n]/.test(answer))) {
+    throw new Error("Write each answer in expected.output on one line.");
+  }
+
   // Reject unknown fields
   for (const key of Object.keys(expected)) {
     if (key !== "output") throw new Error(`Unknown field expected.${key}.`);

@@ -167,7 +167,7 @@ test("Fails if words, numbers or significant punctuation change", () => {
   assert.equal(score("See you on April 16th.", { output: ["See you on April 6."] }).pass, false);
 });
 
-test("Rejects incomplete answers and obsolete case settings", () => {
+test("Rejects incomplete answers, line breaks and obsolete case settings", () => {
   for (const invalid of [
     undefined,
     {},
@@ -175,10 +175,12 @@ test("Rejects incomplete answers and obsolete case settings", () => {
     { output: [" "] },
     { output: [",,,"] },
     { output: ["Yes.", 1] },
+    { output: ["One.\n\nTwo."] },
+    { output: ["One.\r\nTwo."] },
     { includes: ["Yes"] },
     { output: ["Yes."], excludes: ["No"] },
     { output: ["One, two."], optionalCommas: ["One, two"] },
-    { output: ["One.\n\nTwo."], optionalBreaks: ["Two."] },
+    { output: ["One. Two."], optionalBreaks: ["Two."] },
   ]) {
     assert.throws(() => validate(invalid as Expected));
   }
