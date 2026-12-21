@@ -66,7 +66,7 @@ export function validate(expected: Expected): void {
  *
  * @param text an answer or a model's output
  * @param sentence whether the full stop after a dotted time ends the sentence, where that is unclear
- * @returns the text with commas removed and standard quotes, ellipses, spacing, dates and times
+ * @returns the text with commas removed and standard quotes, ellipses, dashes, spacing, dates and times
  */
 export function normalize(text: string, sentence = true): string {
   return (
@@ -88,6 +88,12 @@ export function normalize(text: string, sentence = true): string {
 
       // Trim both ends
       .trim()
+
+      // Close up the spaces around a dash
+      .replace(/ ?— ?/g, "—")
+
+      // Lowercase the first letter of a quotation
+      .replace(/(^|[\s(])"([¿¡]?)(\p{L})/gu, (_, before, mark, letter) => `${before}"${mark}${letter.toLowerCase()}`)
 
       // Drop valid date suffixes
       .replace(date, (match, month, day, suffix) => {

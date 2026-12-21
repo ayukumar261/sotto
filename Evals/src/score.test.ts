@@ -33,6 +33,34 @@ test("Accepts an ellipsis as one character or three periods", () => {
   }
 });
 
+test("Accepts a dash with or without spaces around it", () => {
+  const expected = { output: ["I packed everything—except my passport."] };
+  for (const output of ["I packed everything — except my passport.", "I packed everything —except my passport."]) {
+    assert.ok(score(output, expected).pass);
+  }
+
+  // Keep a hyphen and a full stop apart from a dash
+  for (const output of ["I packed everything - except my passport.", "I packed everything. Except my passport."]) {
+    assert.equal(score(output, expected).pass, false);
+  }
+});
+
+test("Ignores the case of the first letter in a quotation only", () => {
+  const expected = { output: ['I kept rehearsing "¿Dónde está la estación?" on the bus.'] };
+  assert.ok(score('I kept rehearsing "¿dónde está la estación?" on the bus.', expected).pass);
+  assert.ok(score("I kept rehearsing “¿dónde está la estación?” on the bus.", expected).pass);
+  assert.ok(score('He said "fine." Then he left.', { output: ['He said "Fine." Then he left.'] }).pass);
+
+  // Keep the case of every other letter
+  for (const output of [
+    'I kept rehearsing "¿Dónde Está la estación?" on the bus.',
+    'i kept rehearsing "¿Dónde está la estación?" on the bus.',
+    'I kept rehearsing "¿Dónde está la estación?" On the bus.',
+  ]) {
+    assert.equal(score(output, expected).pass, false);
+  }
+});
+
 test("Ignores commas and paragraph layout on both sides of a comparison", () => {
   for (const [first, second] of [
     ["No, more changes.", "No more changes."],

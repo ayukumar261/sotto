@@ -23,7 +23,8 @@ public struct Anthropic: Cleaner {
         - When the speaker corrects themselves, keep only what they settled on. "Let's meet Tuesday, \
         no, Wednesday" becomes "Let's meet Wednesday."
         - Remove filler words, false starts, and accidental repeats.
-        - Fix punctuation, capitalization, and small grammar slips.
+        - Fix punctuation, capitalization, and small grammar slips. Write a dash only where the speaker \
+        asks for one.
         - Write numbers, dates, times, and amounts the way they are usually typed, such as "25" or \
         "3 pm". Write a percentage with the % sign, such as "30%".
         - Start a new paragraph where a long dictation moves to a new topic.
