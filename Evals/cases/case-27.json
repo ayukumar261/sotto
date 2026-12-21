@@ -1,0 +1,13 @@
+{
+  "id": "case-27",
+  "input": {
+    "transcript": "Um, we need to back up the quadrant collections before Friday's cutover. I'll, I'll take the staging cluster.",
+    "appName": "Trello",
+    "windowTitle": "Qdrant migration | Infra board | Trello"
+  },
+  "expected": {
+    "output": [
+      "We need to back up the Qdrant collections before Friday's cutover. I'll take the staging cluster."
+    ]
+  }
+}

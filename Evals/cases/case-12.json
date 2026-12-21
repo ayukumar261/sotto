@@ -1,0 +1,11 @@
+{
+  "id": "case-12",
+  "input": {
+    "transcript": "I like the second design, so let's go with that. It looks like the one Maya sketched last week.",
+    "appName": "Figma",
+    "windowTitle": "Checkout redesign"
+  },
+  "expected": {
+    "output": ["I like the second design, so let's go with that. It looks like the one Maya sketched last week."]
+  }
+}

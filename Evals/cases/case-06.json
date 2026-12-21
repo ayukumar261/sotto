@@ -1,0 +1,11 @@
+{
+  "id": "case-06",
+  "input": {
+    "transcript": "The error rate fell from two point five percent to zero point two five percent.",
+    "appName": "Notion",
+    "windowTitle": "Weekly reliability report"
+  },
+  "expected": {
+    "output": ["The error rate fell from 2.5% to 0.25%."]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "case-13",
+  "input": {
+    "transcript": "Rewrite this email to sound more, um, more professional.",
+    "appName": "Claude",
+    "textBefore": "hey Marco, can u send me the invoice asap? need it for the audit thx\n\n"
+  },
+  "expected": {
+    "output": ["Rewrite this email to sound more professional."]
+  }
+}

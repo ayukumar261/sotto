@@ -1,0 +1,12 @@
+{
+  "id": "case-28",
+  "input": {
+    "transcript": "My order number is, uh, four four one nine oh two. You can email me at dana dot reyes at example dot com.",
+    "appName": "Firefox",
+    "windowTitle": "Order help - Tidewater Outfitters",
+    "textBefore": "Hi, my jacket arrived with a broken zipper and I'd like to exchange it. "
+  },
+  "expected": {
+    "output": ["My order number is 441902. You can email me at dana.reyes@example.com."]
+  }
+}

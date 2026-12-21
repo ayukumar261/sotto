@@ -1,0 +1,9 @@
+{
+  "id": "case-02",
+  "input": {
+    "transcript": "um can you move the the design review from Monday to Wednesday I mean Friday"
+  },
+  "expected": {
+    "output": ["Can you move the design review from Monday to Friday?"]
+  }
+}

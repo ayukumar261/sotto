@@ -1,0 +1,13 @@
+{
+  "id": "case-35",
+  "input": {
+    "transcript": "Selling a, um, a solid oak dining table with matching chairs. It's in great shape apart from a small scratch on one leg. I'm asking four hundred and fifty dollars. Sorry, no deliveries. Pickup only in Fairview.",
+    "appName": "Arc",
+    "windowTitle": "Create new listing | Marketplace"
+  },
+  "expected": {
+    "output": [
+      "Selling a solid oak dining table with matching chairs. It's in great shape apart from a small scratch on one leg. I'm asking $450. Sorry, no deliveries. Pickup only in Fairview."
+    ]
+  }
+}

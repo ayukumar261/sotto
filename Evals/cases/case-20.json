@@ -1,0 +1,11 @@
+{
+  "id": "case-20",
+  "input": {
+    "transcript": "I picked up the flower on my way home.",
+    "appName": "Messages",
+    "textAfter": " They were out of whole wheat, so I got a bag of all-purpose for the bread."
+  },
+  "expected": {
+    "output": ["I picked up the flour on my way home."]
+  }
+}

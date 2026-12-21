@@ -1,0 +1,13 @@
+{
+  "id": "case-18",
+  "input": {
+    "transcript": "The train fare was forty two dollars and five cents each way.",
+    "appName": "Notion",
+    "windowTitle": "Trip expenses",
+    "textBefore": "The taxi to the station cost $16.80. ",
+    "textAfter": " I kept both tickets."
+  },
+  "expected": {
+    "output": ["The train fare was $42.05 each way."]
+  }
+}

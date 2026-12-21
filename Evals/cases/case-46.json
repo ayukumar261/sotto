@@ -1,0 +1,12 @@
+{
+  "id": "case-46",
+  "input": {
+    "transcript": "Thank you for your patients while we sort this out.",
+    "appName": "Thunderbird",
+    "windowTitle": "Write: Your appointment on Thursday",
+    "textBefore": "Hi Mr. Alvarez,\n\nDr. Imani is out sick today, so we are calling all of her patients to reschedule. "
+  },
+  "expected": {
+    "output": ["Thank you for your patience while we sort this out."]
+  }
+}

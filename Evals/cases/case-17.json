@@ -1,0 +1,15 @@
+{
+  "id": "case-17",
+  "input": {
+    "transcript": "This PR adds, uh, this PR moves the retry logic out of the web hook handler and into a sidekick job. It also bumps the timeout from five seconds to thirty seconds.",
+    "appName": "Safari",
+    "windowTitle": "Move webhook retries to a background job · Pull Request #482 · acme/payments",
+    "textBefore": "## Summary\n",
+    "textAfter": "\n\n## Testing\n- Ran the Sidekiq worker locally against the sandbox\n"
+  },
+  "expected": {
+    "output": [
+      "This PR moves the retry logic out of the webhook handler and into a Sidekiq job. It also bumps the timeout from 5 seconds to 30 seconds."
+    ]
+  }
+}

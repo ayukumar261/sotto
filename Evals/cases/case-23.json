@@ -1,0 +1,13 @@
+{
+  "id": "case-23",
+  "input": {
+    "transcript": "She brought friends dot dot dot lots of friends.",
+    "appName": "Messages",
+    "windowTitle": "Leah",
+    "textBefore": "So… remember that stray cat? ",
+    "textAfter": " There are six cats on my porch right now."
+  },
+  "expected": {
+    "output": ["She brought friends… lots of friends."]
+  }
+}

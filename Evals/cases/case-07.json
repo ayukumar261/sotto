@@ -1,0 +1,12 @@
+{
+  "id": "case-07",
+  "input": {
+    "transcript": "Call fetch invoices again after the upload finishes.",
+    "appName": "Code",
+    "windowTitle": "invoices.ts — billing",
+    "textBefore": "async function fetchInvoices() {\n  return api.get(\"/invoices\");\n}\n\n// TODO: "
+  },
+  "expected": {
+    "output": ["Call fetchInvoices again after the upload finishes."]
+  }
+}

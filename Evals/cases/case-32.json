@@ -1,0 +1,15 @@
+{
+  "id": "case-32",
+  "input": {
+    "transcript": "Kira was right that the leak is coming from the hose behind the dishwasher. The plumber replaced it on Tuesday, but, um, the cabinet floor underneath is still soaked. He said it will need to be cut out and replaced before mold sets in. His quote for that work is four hundred and eighty dollars. He can start on Monday, April sixth at nine am, sorry, at ten thirty am, and it should take most of the day. Please let me know by Friday whether you approve the the quote. Separately, I wanted to ask about the lease. It ends on June thirtieth, and I would like to renew for another year. I understand the rent may go up. Could you send me the new terms so I have time to to plan? I have enjoyed living here and hope to stay.",
+    "appName": "Word",
+    "windowTitle": "Letter to landlord - kitchen leak",
+    "textBefore": "Dear Ms. Halvorsen,\n\nThank you for sending Ciara to look at the kitchen last week. ",
+    "textAfter": "\n\nSincerely,\nDaniel Mbeki"
+  },
+  "expected": {
+    "output": [
+      "Ciara was right that the leak is coming from the hose behind the dishwasher. The plumber replaced it on Tuesday, but the cabinet floor underneath is still soaked. He said it will need to be cut out and replaced before mold sets in. His quote for that work is $480. He can start on Monday, April 6 at 10:30 am, and it should take most of the day. Please let me know by Friday whether you approve the quote.\n\nSeparately, I wanted to ask about the lease. It ends on June 30, and I would like to renew for another year. I understand the rent may go up. Could you send me the new terms so I have time to plan? I have enjoyed living here and hope to stay."
+    ]
+  }
+}

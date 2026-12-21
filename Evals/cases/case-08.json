@@ -1,0 +1,12 @@
+{
+  "id": "case-08",
+  "input": {
+    "transcript": "Shavon will own the migration plan. Wakeen is, um, checking the the staging database for missing rows. We'll meet again next Thursday.",
+    "textBefore": "Migration sync\nAttendees: Priya Raghunathan, Siobhan Kelly, Joaquin Estévez\n\nAction items:\n"
+  },
+  "expected": {
+    "output": [
+      "Siobhan will own the migration plan. Joaquin is checking the staging database for missing rows. We'll meet again next Thursday."
+    ]
+  }
+}

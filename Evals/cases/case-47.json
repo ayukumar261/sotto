@@ -1,0 +1,14 @@
+{
+  "id": "case-47",
+  "input": {
+    "transcript": "Thanks for your message. I'm away this week and, um, checking email once a day. For anything urgent, please call the front desk. You can also text my cell at five five five zero one nine eight, and I'll get back to you as soon as I can.",
+    "appName": "Brave",
+    "windowTitle": "Settings - Vacation responder - Gmail",
+    "textAfter": "\n\nMaya Lindqvist\nFront desk: 555-0134"
+  },
+  "expected": {
+    "output": [
+      "Thanks for your message. I'm away this week and checking email once a day. For anything urgent, please call the front desk. You can also text my cell at 555-0198, and I'll get back to you as soon as I can."
+    ]
+  }
+}

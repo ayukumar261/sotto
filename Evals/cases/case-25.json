@@ -1,0 +1,13 @@
+{
+  "id": "case-25",
+  "input": {
+    "transcript": "I updated the i phone app and pushed it to git hub. Can you test it on mac os before we post it on linked in?",
+    "appName": "Discord",
+    "windowTitle": "#mobile | Acme"
+  },
+  "expected": {
+    "output": [
+      "I updated the iPhone app and pushed it to GitHub. Can you test it on macOS before we post it on LinkedIn?"
+    ]
+  }
+}

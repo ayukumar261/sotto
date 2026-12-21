@@ -1,0 +1,15 @@
+{
+  "id": "case-30",
+  "input": {
+    "transcript": "Could you email the revised seating chart to tickets plus schools at example dot org? The, uh, the last version went to tickets at example dot org and sat in the general inbox until Friday. Both addresses still work, but only the first one goes straight to the team handling the school matinee.",
+    "appName": "Outlook",
+    "windowTitle": "Re: Balcony seats for the school matinee",
+    "textBefore": "Hi Pat,\n\nThe extra row looks good. ",
+    "textAfter": "\n\nThanks,\nRobin\nBox office | tickets@example.org"
+  },
+  "expected": {
+    "output": [
+      "Could you email the revised seating chart to tickets+schools@example.org? The last version went to tickets@example.org and sat in the general inbox until Friday. Both addresses still work, but only the first one goes straight to the team handling the school matinee."
+    ]
+  }
+}

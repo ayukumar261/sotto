@@ -1,0 +1,15 @@
+{
+  "id": "case-38",
+  "input": {
+    "transcript": "Can you wait by the north entrance, wait, I mean the south entrance? I've got the, um, folding table and a whole box of mugs. I can probably carry both if you get the door for me.",
+    "appName": "Microsoft Teams",
+    "windowTitle": "Spring craft fair",
+    "textBefore": "Hey Mel! ",
+    "textAfter": " The mugs are heavier than they look."
+  },
+  "expected": {
+    "output": [
+      "Can you wait by the south entrance? I've got the folding table and a whole box of mugs. I can probably carry both if you get the door for me."
+    ]
+  }
+}

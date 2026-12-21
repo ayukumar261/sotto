@@ -1,0 +1,13 @@
+{
+  "id": "case-03",
+  "input": {
+    "transcript": "We should refresh the cash after every cash payment.",
+    "appName": "Linear",
+    "windowTitle": "POS-142 · Stale register totals · Linear",
+    "textBefore": "Card payments update the register total immediately, but cash payments don't. ",
+    "textAfter": " Right now the cache only refreshes every five minutes."
+  },
+  "expected": {
+    "output": ["We should refresh the cache after every cash payment."]
+  }
+}

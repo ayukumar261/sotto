@@ -1,0 +1,13 @@
+{
+  "id": "case-39",
+  "input": {
+    "transcript": "We're back to square one on the venue. The hotel pulled out at the eleventh hour, and, uh, nine times out of ten that means the deposit is gone. I must have called them a dozen times this morning. The good news is that the ballroom at the Granary is free next Saturday, and it's only nine hundred dollars for the night. Can you check with the the caterer before five pm?",
+    "appName": "Signal",
+    "windowTitle": "Imani Brooks"
+  },
+  "expected": {
+    "output": [
+      "We're back to square one on the venue. The hotel pulled out at the eleventh hour, and nine times out of ten that means the deposit is gone. I must have called them a dozen times this morning. The good news is that the ballroom at the Granary is free next Saturday, and it's only $900 for the night. Can you check with the caterer before 5 pm?"
+    ]
+  }
+}

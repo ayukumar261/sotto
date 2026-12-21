@@ -1,0 +1,11 @@
+{
+  "id": "case-05",
+  "input": {
+    "transcript": "um what is the capital of portugal",
+    "appName": "Notes",
+    "textAfter": "\nAnswer: Lisbon"
+  },
+  "expected": {
+    "output": ["What is the capital of Portugal?"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "case-16",
+  "input": {
+    "transcript": "Yo, I'm gonna be, uh, twenty minutes late. Save me a seat.",
+    "appName": "WhatsApp",
+    "windowTitle": "Jules"
+  },
+  "expected": {
+    "output": ["Yo, I'm gonna be 20 minutes late. Save me a seat."]
+  }
+}

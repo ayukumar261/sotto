@@ -1,0 +1,11 @@
+{
+  "id": "case-48",
+  "input": {
+    "transcript": "Tuesday, not Thursday.",
+    "appName": "Google Chat",
+    "textBefore": "Sorry, there was a typo in my last message. The demo is on "
+  },
+  "expected": {
+    "output": ["Tuesday, not Thursday."]
+  }
+}

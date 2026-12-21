@@ -1,0 +1,14 @@
+{
+  "id": "case-43",
+  "input": {
+    "transcript": "Thanks to Robin for mixing the sound and Robin for running the lights. We, um, we couldn't have pulled off the show without you both.",
+    "appName": "Notion",
+    "windowTitle": "Spring showcase | Closing remarks",
+    "textBefore": "Crew credits\nLighting: Robin Patel\nSound: Robyn Chen\n\n"
+  },
+  "expected": {
+    "output": [
+      "Thanks to Robyn for mixing the sound and Robin for running the lights. We couldn't have pulled off the show without you both."
+    ]
+  }
+}

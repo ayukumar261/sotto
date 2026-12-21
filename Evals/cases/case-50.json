@@ -1,0 +1,13 @@
+{
+  "id": "case-50",
+  "input": {
+    "transcript": "I managed Katelyn on the support team for most of her time here. She was the person everyone went to when a customer was upset, and, um, she never once made it about herself. Last spring, Caitlin rebuilt our entire help center on her own time. Ticket volume dropped by thirty percent within a single quarter. What I value most about Kaitlyn is that she tells you the truth, even when it's it's uncomfortable. I would hire her again in a heartbeat.",
+    "appName": "Microsoft Edge",
+    "windowTitle": "Write a recommendation for Caitlyn Osei | LinkedIn"
+  },
+  "expected": {
+    "output": [
+      "I managed Caitlyn on the support team for most of her time here. She was the person everyone went to when a customer was upset, and she never once made it about herself. Last spring, Caitlyn rebuilt our entire help center on her own time. Ticket volume dropped by 30% within a single quarter. What I value most about Caitlyn is that she tells you the truth, even when it's uncomfortable. I would hire her again in a heartbeat."
+    ]
+  }
+}

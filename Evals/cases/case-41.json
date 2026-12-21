@@ -1,0 +1,11 @@
+{
+  "id": "case-41",
+  "input": {
+    "transcript": "It's tail.",
+    "textBefore": "The fox wrapped ",
+    "textAfter": " around its nose and went back to sleep."
+  },
+  "expected": {
+    "output": ["its tail"]
+  }
+}

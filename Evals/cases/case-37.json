@@ -1,0 +1,12 @@
+{
+  "id": "case-37",
+  "input": {
+    "transcript": "Wait, you still have the, um, the little paper crown I made you? That's ridiculously cute.",
+    "appName": "Telegram",
+    "windowTitle": "Ari",
+    "textBefore": "Just saw your photo. "
+  },
+  "expected": {
+    "output": ["Wait, you still have the little paper crown I made you? That's ridiculously cute."]
+  }
+}

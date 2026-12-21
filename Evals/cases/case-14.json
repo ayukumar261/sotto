@@ -1,0 +1,13 @@
+{
+  "id": "case-14",
+  "input": {
+    "transcript": "The box of spare cables are under the front desk.",
+    "appName": "Slack",
+    "windowTitle": "events (Channel) - Acme - Slack",
+    "textBefore": "I just checked with the venue. The projector is ready for pickup. ",
+    "textAfter": " Grab it too!"
+  },
+  "expected": {
+    "output": ["The box of spare cables is under the front desk."]
+  }
+}

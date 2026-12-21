@@ -1,0 +1,12 @@
+{
+  "id": "case-24",
+  "input": {
+    "transcript": "I packed everything em dash except my passport.",
+    "appName": "Pages",
+    "windowTitle": "The trip that almost wasn't",
+    "textBefore": "For once, we got to the airport early—a full hour before the check-in desk opened. "
+  },
+  "expected": {
+    "output": ["I packed everything—except my passport."]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "case-19",
+  "input": {
+    "transcript": "Please include my phone number on the flyer. Wait, scratch that. Please leave my phone number off the flyer.",
+    "appName": "Canva",
+    "windowTitle": "Neighborhood book swap - Flyer",
+    "textBefore": "The new layout looks great. You can keep my email address at the bottom. "
+  },
+  "expected": {
+    "output": ["Please leave my phone number off the flyer."]
+  }
+}

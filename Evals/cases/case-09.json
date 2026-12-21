@@ -1,0 +1,13 @@
+{
+  "id": "case-09",
+  "input": {
+    "transcript": "The, uh, loading bay on Key Street.",
+    "appName": "Mail",
+    "windowTitle": "Re: Friday load-in at the Rialto",
+    "textBefore": "Hi Tess,\n\nThe van needs to come in from Quay Street. I'll be upstairs with the lighting crew when the piano arrives.\n\nCould you meet the driver at ",
+    "textAfter": " on Friday?"
+  },
+  "expected": {
+    "output": ["the loading bay on Quay Street"]
+  }
+}

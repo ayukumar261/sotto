@@ -1,0 +1,12 @@
+{
+  "id": "case-22",
+  "input": {
+    "transcript": "Can we do the walkthrough on Thursday, January fourteenth at two pm? Sorry, I meant Friday, January fifteenth at ten thirty am.",
+    "appName": "Outlook",
+    "windowTitle": "Kitchen remodel walkthrough",
+    "textBefore": "Hi Renata,\n\nThanks for sending the quote. "
+  },
+  "expected": {
+    "output": ["Can we do the walkthrough on Friday, January 15 at 10:30 am?"]
+  }
+}

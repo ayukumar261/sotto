@@ -1,0 +1,15 @@
+{
+  "id": "case-11",
+  "input": {
+    "transcript": "By the time the the bus arrived, Milo had had enough of the rain.",
+    "appName": "Messages",
+    "windowTitle": "Nina",
+    "textBefore": "Poor pup. ",
+    "textAfter": " He climbed straight into my lap and shook himself dry."
+  },
+  "expected": {
+    "output": [
+      "By the time the bus arrived, Milo had had enough of the rain."
+    ]
+  }
+}

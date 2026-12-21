@@ -1,0 +1,14 @@
+{
+  "id": "case-34",
+  "input": {
+    "transcript": "There's a click under the last word in take zero one seven dot wave. Can you patch it with the same word from take zero seven one dot wave? Please, uh, please keep the little laugh at the beginning of the original. It's the only take where she sounds like she's actually in on the joke.",
+    "appName": "Asana",
+    "windowTitle": "Clean up the dialogue for the diner scene",
+    "textAfter": "\n\nSource files\n- take_071.wav\n- take_017.wav"
+  },
+  "expected": {
+    "output": [
+      "There's a click under the last word in take_017.wav. Can you patch it with the same word from take_071.wav? Please keep the little laugh at the beginning of the original. It's the only take where she sounds like she's actually in on the joke."
+    ]
+  }
+}

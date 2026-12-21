@@ -1,0 +1,15 @@
+{
+  "id": "case-40",
+  "input": {
+    "transcript": "I really, really didn't want this book to end. I read the, um, the last chapter twice because I wasn't ready to say goodbye to these characters. I can't wait to see what she writes next.",
+    "appName": "Safari",
+    "windowTitle": "Write a review | Goodreads",
+    "textBefore": "I picked this up for the cover. ",
+    "textAfter": "\n\nP.S. Skip the blurb if you can. It gives away a lovely surprise."
+  },
+  "expected": {
+    "output": [
+      "I really, really didn't want this book to end. I read the last chapter twice because I wasn't ready to say goodbye to these characters. I can't wait to see what she writes next."
+    ]
+  }
+}

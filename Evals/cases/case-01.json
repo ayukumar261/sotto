@@ -1,0 +1,12 @@
+{
+  "id": "case-01",
+  "input": {
+    "transcript": "Corbin said he'll send the pricing page tomorrow.",
+    "appName": "Slack",
+    "windowTitle": "launch (Channel) - Acme - Slack",
+    "textBefore": "I just got off a call with Corbyn. "
+  },
+  "expected": {
+    "output": ["Corbyn said he'll send the pricing page tomorrow."]
+  }
+}

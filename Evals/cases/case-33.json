@@ -1,0 +1,14 @@
+{
+  "id": "case-33",
+  "input": {
+    "transcript": "I spent the whole bus ride rehearsing \"donde esta la estacion?\" When I finally got the nerve to ask someone, he pointed at the the sign right above my head.",
+    "appName": "Day One",
+    "windowTitle": "First day in Madrid",
+    "textBefore": "My Spanish was a little rusty. "
+  },
+  "expected": {
+    "output": [
+      "I spent the whole bus ride rehearsing \"¿Dónde está la estación?\" When I finally got the nerve to ask someone, he pointed at the sign right above my head."
+    ]
+  }
+}

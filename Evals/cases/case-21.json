@@ -1,0 +1,11 @@
+{
+  "id": "case-21",
+  "input": {
+    "transcript": "Here's the updated timeline. The beta opens in February, and general availability is in April. Sorry, not April, May.",
+    "appName": "Pages",
+    "windowTitle": "Launch plan"
+  },
+  "expected": {
+    "output": ["Here's the updated timeline. The beta opens in February, and general availability is in May."]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "case-04",
+  "input": {
+    "transcript": "My cat was at the vet all morning.",
+    "appName": "Mail",
+    "windowTitle": "Re: Thursday handoff",
+    "textBefore": "Hi Kat,\n\nSorry for the slow reply. "
+  },
+  "expected": {
+    "output": ["My cat was at the vet all morning."]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "case-44",
+  "input": {
+    "transcript": "I can reproduce this in version two point ten. The preview looks fine, but the last column disappears from the exported PDF. I checked the same file in version two point eight, wait, I mean two point nine. All the columns are there. I haven't tried version two point eleven yet.",
+    "appName": "Linear",
+    "windowTitle": "DOC-318 · Missing column in PDF export",
+    "textBefore": "Test results\n\n",
+    "textAfter": "\n\nAvailable builds: 2.8, 2.9, 2.10, 2.11"
+  },
+  "expected": {
+    "output": [
+      "I can reproduce this in version 2.10. The preview looks fine, but the last column disappears from the exported PDF. I checked the same file in version 2.9. All the columns are there. I haven't tried version 2.11 yet."
+    ]
+  }
+}

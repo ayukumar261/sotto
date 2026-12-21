@@ -1,0 +1,10 @@
+{
+  "id": "case-31",
+  "input": {
+    "transcript": "Um, buy almond, no, oat milk.",
+    "appName": "Reminders"
+  },
+  "expected": {
+    "output": ["Buy oat milk."]
+  }
+}

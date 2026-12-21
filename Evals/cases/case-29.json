@@ -1,0 +1,14 @@
+{
+  "id": "case-29",
+  "input": {
+    "transcript": "Um, play the opening minute of your talk with your eyes closed. Make a mark on the timeline every time you hear the word \"um\" in the recording. Now watch the the same clip with the sound off. Do you look down at your notes in the same places?",
+    "appName": "Keynote",
+    "windowTitle": "Public speaking workshop",
+    "textBefore": "Exercise 3\n\n"
+  },
+  "expected": {
+    "output": [
+      "Play the opening minute of your talk with your eyes closed. Make a mark on the timeline every time you hear the word \"um\" in the recording. Now watch the same clip with the sound off. Do you look down at your notes in the same places?"
+    ]
+  }
+}
