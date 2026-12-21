@@ -79,12 +79,14 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  // Compare models by normalized exact match
-  console.log(`\n  ${"".padEnd(width)}  Normalized Exact Match`);
+  // Compare models on both metrics
+  console.log(`\n  ${"".padEnd(width)}  Normalized Exact Match  Median Latency`);
   const summary = runs.map(({ model, results }) => {
     const passed = results.filter((result) => result.pass).length;
-    console.log(`  ${model.name.padEnd(width)}  ${rate(passed, results.length).padStart(22)}`);
-    return { ...model, normalizedExactMatch: passed / results.length, results };
+    const latency = median(results.map((result) => result.ms));
+    const match = rate(passed, results.length).padStart(22);
+    console.log(`  ${model.name.padEnd(width)}  ${match}  ${`${latency} ms`.padStart(14)}`);
+    return { ...model, normalizedExactMatch: passed / results.length, medianLatencyMs: latency, results };
   });
 
   // Name the file after the start time
@@ -139,4 +141,19 @@ export function load(): Case[] {
 export function rate(passed: number, total: number): string {
   const percent = Math.round((100 * passed) / total);
   return `${String(percent).padStart(3)}% (${passed}/${total})`;
+}
+
+/**
+ * Finds a model's median latency, which one slow request can't skew.
+ *
+ * @param times how long each request took in milliseconds, including failed requests
+ * @returns the middle time, or the mean of the two middle times, as a whole number
+ */
+export function median(times: number[]): number {
+  const sorted = times.toSorted((first, second) => first - second);
+
+  // Take the middle pair, or the middle time twice
+  const lower = sorted[Math.floor((sorted.length - 1) / 2)] ?? 0;
+  const upper = sorted[Math.floor(sorted.length / 2)] ?? 0;
+  return Math.round((lower + upper) / 2);
 }

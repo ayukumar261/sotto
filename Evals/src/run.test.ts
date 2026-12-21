@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { load, rate } from "./run.ts";
+import { load, median, rate } from "./run.ts";
 import { score } from "./score.ts";
 
 test("Loads every case in order of ID", () => {
@@ -24,4 +24,11 @@ test("Formats the match rate as a percentage and a count", () => {
   assert.equal(rate(50, 50), "100% (50/50)");
   assert.equal(rate(0, 50), "  0% (0/50)");
   assert.equal(rate(1, 3), " 33% (1/3)");
+});
+
+test("Finds the median latency whatever the order, without one slow request skewing it", () => {
+  assert.equal(median([700, 500, 600]), 600);
+  assert.equal(median([500, 600, 700, 15000]), 650);
+  assert.equal(median([664]), 664);
+  assert.equal(median([601, 602]), 602);
 });
