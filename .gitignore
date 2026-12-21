@@ -1,0 +1,14 @@
+# Build output
+.build/
+Sotto.app/
+
+# Swift Package Manager
+.swiftpm/
+
+# VSCode
+.vscode/
+*.xcodeproj/
+xcuserdata/
+
+# Misc
+.DS_Store
