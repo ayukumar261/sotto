@@ -5,6 +5,9 @@ Sotto.app/
 # Swift Package Manager
 .swiftpm/
 
+# Evals
+node_modules/
+
 # VSCode
 .vscode/
 *.xcodeproj/
