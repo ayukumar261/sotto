@@ -22,10 +22,11 @@ Sources/
     App/                     Entry point, wiring, main menu
     Dictation/               Dictation (the state machine), Recorder, and its error
     Input/                   Keyboard (Fn and Escape), Target (focus), Reader (text near the cursor), and Paster
-    Overlay/                 Overlay (the panel), Pill (the views and their model), and Style (the design tokens)
+    Overlay/                 Overlay (the panel) and Pill (the views, their model, and the design tokens)
     Settings/                Saved settings, permissions, open at login, and the Settings window
 Tests/
   SottoCoreTests/            Swift Testing suites, in the same folders as SottoCore, with the shared NetworkTests at the top
+  SottoTests/                Swift Testing suites, in the same folders as Sotto
 ```
 
 ## Flow
@@ -58,9 +59,10 @@ Run `make test` and `make lint` before finishing any change. Command Line Tools 
 ## Conventions
 
 - **Put logic in SottoCore.** If something can be decided without AppKit, such as parsing, recognizing a gesture, or computing heights, it belongs in `SottoCore` with tests. Keep the `Sotto` target as thin glue.
-- **Depend on protocols at service boundaries.** `Dictation` takes any `Transcriber` and any `Cleaner`, so tests and other services can replace Deepgram and Anthropic.
+- **Depend on protocols at service boundaries.** `Dictation` takes any `Transcriber` and any `Cleaner`, so tests and other services can replace Deepgram and Anthropic. Route anything else it needs from the Mac through `Dictation.Mac`, so its tests can replace the microphone, the input, and the clipboard.
 - **Write user-facing text plainly.** Error descriptions say what failed, in words a non-developer understands. They appear in the pill, so keep them to a few words, such as "Deepgram failed.". Log the details instead.
-- **Mirror the source folders in the tests.** Each `SottoCore` file is tested by a file of the same name plus `Tests`, in the same folder, and no other folders exist. The shared `NetworkTests` sits at the top of `SottoCoreTests`. Use `@Suite` and `@Test` with sentence-style names, and parameterized tests for tables of cases. `NetworkTests.Stub` answers requests in place of the network and keeps static state, so declare every suite that uses it in an extension of `NetworkTests`, which runs them one at a time.
+- **Mirror the source folders in the tests.** Each `SottoCore` file is tested by a file of the same name plus `Tests` in the same folder of `SottoCoreTests`, each `Sotto` file likewise in `SottoTests`, and no other folders exist. A file that only declares a protocol, or whose only work is on the real Mac, such as starting the app, reading the Keychain, or opening a window, has no test file. The shared `NetworkTests` sits at the top of `SottoCoreTests`.
+- **Keep tests off the real Mac.** A test never records from the microphone, reads or writes the Keychain or the general clipboard, reads another app through Accessibility, posts a key press, or shows a window. Use a fake, a pasteboard from `NSPasteboard.withUniqueName()`, or an event that is made but never posted. Use `@Suite` and `@Test` with sentence-style names, and parameterized tests for tables of cases. `NetworkTests.Stub` answers requests in place of the network and keeps static state, so declare every suite that uses it in an extension of `NetworkTests`, which runs them one at a time.
 - **Name things in one word where one word is enough.** The folder and the protocol already give the context, so write `Cleaner`, `Deepgram`, `Paster`, and `Pill`, and name functions with one verb, such as `clean`, `toggle`, and `cancel`. Add a second word only to tell two things apart, or to avoid one of Apple's names, as in `SettingsStore`.
 - **Name a folder after its main type.** `Cleaner/` holds `Cleaner`, its error, and the client that conforms to it. An error type is named after what throws it, such as `CleanerError` and `RecorderError`, and has its own file.
 - **Keep a small type in the file that uses it.** A type used by one file is nested in that file's type, such as `Anthropic.Request` and `Deepgram.Response`, and a few small views can share a file, as in `Pill.swift`. Give a type its own file only when several files use it.
@@ -165,4 +167,4 @@ import Testing
 
 Sotto has no UI tests. To check a SwiftUI change without screen recording, render the view offscreen: host it in an `NSHostingView` inside a borderless window, then use `bitmapImageRepForCachingDisplay` and `cacheDisplay` inside `performAsCurrentDrawingAppearance`, once for light and once for dark appearance.
 
-Pasting has no automated check. After changing `Paster`, dictate into another app by hand, and confirm that the text arrives and the clipboard still holds what it held before.
+Pressing Command-V has no automated check. After changing `Paster`, dictate into another app by hand, and confirm that the text arrives and the clipboard still holds what it held before.

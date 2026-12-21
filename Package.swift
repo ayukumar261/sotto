@@ -17,5 +17,8 @@ let package = Package(
 
         // Test SottoCore with `swift test`
         .testTarget(name: "SottoCoreTests", dependencies: ["SottoCore"]),
+
+        // Test the app with `swift test`, through fakes instead of the microphone, the clipboard, and Accessibility
+        .testTarget(name: "SottoTests", dependencies: ["Sotto", "SottoCore"]),
     ]
 )
