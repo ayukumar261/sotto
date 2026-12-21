@@ -1,6 +1,6 @@
 # Sotto
 
-A small dictation app for the Mac. Tap **Fn**, speak, and tap **Fn** again. Your words are pasted where you were typing.
+A dictation application for the Mac. Tap **Fn**, speak, and tap **Fn** again.
 
 - [Deepgram](https://deepgram.com) turns your speech into text.
 - [Claude](https://platform.claude.com) cleans it up, if you add an Anthropic key.
@@ -15,7 +15,7 @@ make build
 open Sotto.app
 ```
 
-Then, in Sotto's window:
+Then, in Sotto:
 
 1. Paste your Deepgram key, and an Anthropic key if you want Claude.
 2. Allow Microphone and Accessibility.
@@ -27,7 +27,7 @@ Then, in Sotto's window:
 - If Sotto can't paste safely, it copies the text for you to paste with ⌘V.
 - Your keys are stored in the macOS Keychain.
 - Audio goes straight to Deepgram.
-- With an Anthropic key, the transcript and the text near your cursor go to Anthropic.
+- The transcript the text near your cursor, application, and window go to Anthropic.
 - Nothing is saved, and password fields are never read.
 
 ## Development
@@ -38,6 +38,6 @@ make test    # Run the unit tests
 make lint    # Check formatting
 ```
 
-After `make run`, macOS asks for your login password once so the new build can read your keys. Choose **Always Allow**.
+macOS asks for your password so the new build can read your keys. Choose **Always Allow**.
 
 Sotto has no third-party dependencies, only Apple's frameworks.
