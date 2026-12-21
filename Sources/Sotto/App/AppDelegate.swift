@@ -22,12 +22,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Create the parts
         let permissions = Permissions(keyboard: keyboard)
+        let recorder = Recorder()
         let dictation = Dictation(
             settings: settings,
-            permissions: permissions,
             transcriber: Deepgram(),
             cleaner: Anthropic(),
-            overlay: overlay
+            mac: Dictation.Mac(
+                isAllowed: {
+                    permissions.refresh()
+                    return permissions.allGranted
+                },
+                capture: Target.capture,
+                record: recorder.start,
+                level: { recorder.level },
+                stop: recorder.finish,
+                discard: recorder.cancel,
+                read: Reader.read,
+                insert: { try await Paster.insert($0, into: $1) }
+            )
         )
         let settingsWindow = SettingsWindow(
             settings: settings,
@@ -39,6 +51,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         keyboard.onTap = { [weak dictation] in dictation?.toggle() }
         keyboard.onEscape = { [weak dictation] in dictation?.cancel() }
         dictation.onNeedsSettings = { [weak self] in self?.showSettings() }
+        dictation.onPhase = { [weak self] phase in self?.overlay.show(phase) }
+        dictation.onLevel = { [weak self] level in self?.overlay.push(level: level) }
 
         self.permissions = permissions
         self.dictation = dictation

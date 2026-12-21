@@ -26,10 +26,11 @@ enum Paster {
     /// - Parameters:
     ///   - text: the transcript
     ///   - target: the input captured when recording started, or nil if there was none
+    ///   - pasteboard: the clipboard to use, which is the general one unless a test passes its own
     /// - Returns: true when the text was pasted, or false when it was left on the clipboard
     /// - Throws: CancellationError if the dictation is cancelled before the text is placed
     @MainActor
-    static func insert(_ text: String, into target: Target?) async throws -> Bool {
+    static func insert(_ text: String, into target: Target?, pasteboard: NSPasteboard = .general) async throws -> Bool {
         // Give the user a moment to let go of any modifier keys
         for _ in 0..<releaseChecks {
             guard modifiersHeld else { break }
@@ -38,7 +39,6 @@ enum Paster {
         try Task.checkCancellation()
 
         // Put the text on the clipboard, keeping a copy of what was there
-        let pasteboard = NSPasteboard.general
         let previous = snapshot(of: pasteboard)
         pasteboard.clearContents()
         pasteboard.setString(text, forType: .string)
@@ -77,7 +77,7 @@ enum Paster {
     /// - Parameters:
     ///   - pasteboard: the pasteboard to copy
     /// - Returns: a copy of each item, which is empty for an empty pasteboard
-    private static func snapshot(of pasteboard: NSPasteboard) -> [NSPasteboardItem] {
+    static func snapshot(of pasteboard: NSPasteboard) -> [NSPasteboardItem] {
         pasteboard.pasteboardItems?.map { item in
             let copy = NSPasteboardItem()
             for type in item.types {
@@ -92,7 +92,7 @@ enum Paster {
     /// - Parameters:
     ///   - items: the copy from `snapshot(of:)`
     ///   - pasteboard: the pasteboard to restore, usually the one copied
-    private static func restore(_ items: [NSPasteboardItem], to pasteboard: NSPasteboard) {
+    static func restore(_ items: [NSPasteboardItem], to pasteboard: NSPasteboard) {
         pasteboard.clearContents()
         if !items.isEmpty { pasteboard.writeObjects(items) }
     }

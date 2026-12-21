@@ -61,11 +61,23 @@ enum Reader {
         let after = text(in: element, location: selectionEnd, length: afterLength ?? Context.maxTextAfter)
         if before != nil || after != nil { return (before ?? "", after ?? "") }
 
-        // Cut the whole value at the cursor instead, counting in UTF-16 units as Accessibility does
+        // Cut the whole value at the cursor instead
         guard let value = string(kAXValueAttribute, of: element) else { return ("", "") }
+        return cut(value, at: selection)
+    }
+
+    /// Cuts an input's whole text at the cursor, leaving out the selection that the paste will replace.
+    ///
+    /// Positions count UTF-16 units, as Accessibility does, and any that fall outside the text are moved inside it.
+    ///
+    /// - Parameters:
+    ///   - value: the input's whole text
+    ///   - selection: the cursor, or the selection the paste will replace
+    /// - Returns: the text on each side of the selection
+    static func cut(_ value: String, at selection: CFRange) -> (before: String, after: String) {
         let text = value as NSString
-        let start = min(max(0, cursor), text.length)
-        let end = min(max(start, selectionEnd), text.length)
+        let start = min(max(0, selection.location), text.length)
+        let end = min(max(start, selection.location + selection.length), text.length)
         return (text.substring(to: start), text.substring(from: end))
     }
 

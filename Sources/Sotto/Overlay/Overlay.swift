@@ -13,11 +13,6 @@ final class Overlay {
     private var generation = 0
     private var pendingDismissal: DispatchWorkItem?
 
-    /// Returns the live bars to silence before a new recording.
-    func reset() {
-        model.reset()
-    }
-
     /// Adds one microphone level sample to the live bars.
     ///
     /// - Parameters:
@@ -28,8 +23,9 @@ final class Overlay {
 
     /// Shows a dictation's phase in the pill near the bottom of the screen that has the pointer.
     ///
-    /// It replaces whatever the overlay showed before. A result fades out after a few seconds. Each call gets a
-    /// new generation number, so a dismissal scheduled by an older call does nothing.
+    /// It replaces whatever the overlay showed before. A new recording starts its bars from silence, a failure
+    /// beeps, and a result fades out after a few seconds. Each call gets a new generation number, so a dismissal
+    /// scheduled by an older call does nothing.
     ///
     /// - Parameters:
     ///   - phase: what the dictation is doing, or how it ended
@@ -38,7 +34,9 @@ final class Overlay {
         pendingDismissal?.cancel()
         generation += 1
         let showing = generation
+        if phase == .recording { model.reset() }
         model.phase = phase
+        if case .failed = phase { NSSound.beep() }
 
         // Place the panel at the bottom centre of the pointer's screen
         let panel = self.panel ?? makePanel()
@@ -83,7 +81,7 @@ final class Overlay {
     /// - Parameters:
     ///   - phase: the phase being shown
     /// - Returns: seconds until the fade, or nil while a dictation is under way
-    private static func lifetime(of phase: Dictation.Phase) -> TimeInterval? {
+    static func lifetime(of phase: Dictation.Phase) -> TimeInterval? {
         switch phase {
         case .recording, .transcribing, .pasting: return nil
         case .idle: return 0
@@ -115,7 +113,7 @@ final class Overlay {
     /// the input that Sotto is about to paste into.
     ///
     /// - Returns: the panel, not yet on screen
-    private func makePanel() -> NSPanel {
+    func makePanel() -> NSPanel {
         let frame = NSRect(origin: .zero, size: Pill.panelSize)
         let panel = NSPanel(
             contentRect: frame,

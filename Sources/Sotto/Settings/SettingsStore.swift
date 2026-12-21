@@ -26,10 +26,19 @@ final class SettingsStore: ObservableObject {
     ///
     /// The Settings window edits these values directly, so the next dictation uses them right away, but they are
     /// stored only by `save()`. Until then a key may still have whitespace around it.
-    init() {
+    convenience init() {
         let keys = Self.load()
-        deepgramKey = keys.deepgram
-        anthropicKey = keys.anthropic
+        self.init(deepgramKey: keys.deepgram, anthropicKey: keys.anthropic)
+    }
+
+    /// Holds the given API keys without reading the Keychain, storing them only if `save()` is called.
+    ///
+    /// - Parameters:
+    ///   - deepgramKey: the key for transcription, or an empty string for none
+    ///   - anthropicKey: the key for cleanup, or an empty string for none
+    init(deepgramKey: String, anthropicKey: String) {
+        self.deepgramKey = deepgramKey
+        self.anthropicKey = anthropicKey
     }
 
     /// Checks whether a Deepgram key has been entered.

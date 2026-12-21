@@ -22,25 +22,36 @@ final class Dictation {
         case failed(String)
     }
 
+    struct Mac {
+        var isAllowed: () -> Bool
+        var capture: () -> Target?
+        var record: () throws -> Void
+        var level: () -> Double
+        var stop: () throws -> Data
+        var discard: () -> Void
+        var read: (Target?) -> Context
+        var insert: (String, Target?) async throws -> Bool
+    }
+
     var onNeedsSettings: (() -> Void)?
+    var onPhase: ((Phase) -> Void)?
+    var onLevel: ((Double) -> Void)?
 
     private let settings: SettingsStore
-    private let permissions: Permissions
     private let transcriber: any Transcriber
     private let cleaner: any Cleaner
-    private let overlay: Overlay
-    private let recorder = Recorder()
+    private let mac: Mac
     private var phase = Phase.idle {
-        didSet { overlay.show(phase) }
+        didSet { onPhase?(phase) }
     }
     private var target: Target?
     private var meterTimer: Timer?
-    private var request: Task<Void, Never>?
+    private(set) var request: Task<Void, Never>?
 
     /// Prepares to run one dictation at a time, recording nothing until `toggle()`.
     ///
     /// `phase` is the whole state machine. It goes from recording to transcribing to pasting, and rests on how
-    /// the dictation ended until the next one starts. The pill draws every change to it.
+    /// the dictation ended until the next one starts. `onPhase` hears every change to it, so the pill can draw it.
     ///
     /// The first Fn tap records, and the second transcribes and inserts the text. With an Anthropic key saved,
     /// Claude cleans the transcript first, using the text around the cursor, and the dictation fails if that step
@@ -49,22 +60,14 @@ final class Dictation {
     ///
     /// - Parameters:
     ///   - settings: supplies the API keys for each dictation
-    ///   - permissions: confirms the microphone and Accessibility are allowed before recording
     ///   - transcriber: turns each recording into text
     ///   - cleaner: cleans the text when an Anthropic key is saved
-    ///   - overlay: shows recording, transcription, and the result
-    init(
-        settings: SettingsStore,
-        permissions: Permissions,
-        transcriber: any Transcriber,
-        cleaner: any Cleaner,
-        overlay: Overlay
-    ) {
+    ///   - mac: checks the permissions, records, reads the text around the cursor, and pastes
+    init(settings: SettingsStore, transcriber: any Transcriber, cleaner: any Cleaner, mac: Mac) {
         self.settings = settings
-        self.permissions = permissions
         self.transcriber = transcriber
         self.cleaner = cleaner
-        self.overlay = overlay
+        self.mac = mac
     }
 
     /// Responds to an Fn tap by stopping a recording, or starting one unless a dictation is still being finished.
@@ -81,26 +84,21 @@ final class Dictation {
         guard phase == .recording || phase == .transcribing else { return }
         request?.cancel()
         request = nil
-        recorder.cancel()
+        mac.discard()
         finish(.cancelled)
     }
 
     /// Stops all work before the app quits, deleting any recording.
     func shutdown() {
         request?.cancel()
-        recorder.cancel()
+        mac.discard()
         meterTimer?.invalidate()
     }
 
     /// Starts recording if Settings are complete and another app has focus.
     private func start() {
         // Send the user to Settings until a key and both permissions are in place
-        guard settings.hasDeepgramKey else {
-            onNeedsSettings?()
-            return
-        }
-        permissions.refresh()
-        guard permissions.allGranted else {
+        guard settings.hasDeepgramKey, mac.isAllowed() else {
             onNeedsSettings?()
             return
         }
@@ -110,16 +108,15 @@ final class Dictation {
         guard frontmost != ProcessInfo.processInfo.processIdentifier else { return }
 
         // Remember where to paste, then open the microphone
-        target = Target.capture()
+        target = mac.capture()
         do {
-            try recorder.start()
+            try mac.record()
         } catch {
             finish(.failed(error.localizedDescription))
             return
         }
 
         // Show the bars, and follow the microphone level until the next tap
-        overlay.reset()
         phase = .recording
         meterTimer = Timer.scheduledTimer(withTimeInterval: Self.meterInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.sampleMeter() }
@@ -136,7 +133,7 @@ final class Dictation {
         // Close the recording file
         let audio: Data
         do {
-            audio = try recorder.finish()
+            audio = try mac.stop()
         } catch {
             finish(.failed(error.localizedDescription))
             return
@@ -146,7 +143,7 @@ final class Dictation {
         let destination = target
         let deepgramKey = settings.deepgramKey
         let anthropicKey = settings.hasAnthropicKey ? settings.anthropicKey : nil
-        let context = anthropicKey == nil ? Context.empty : Reader.read(destination)
+        let context = anthropicKey == nil ? Context.empty : mac.read(destination)
         let transcriber = transcriber
         let cleaner = cleaner
 
@@ -165,7 +162,7 @@ final class Dictation {
 
                 // Stop answering Escape, because the text may reach the input at any moment from here
                 self.phase = .pasting
-                self.finish(try await Paster.insert(text, into: destination) ? .pasted : .copied)
+                self.finish(try await self.mac.insert(text, destination) ? .pasted : .copied)
             } catch is CancellationError {
                 // Do nothing more, since cancelling already finished the dictation
             } catch {
@@ -178,7 +175,7 @@ final class Dictation {
 
     /// Ends the dictation, resting on how it ended until the next one starts.
     ///
-    /// A failure carries a short reason, such as "Deepgram failed.", and beeps.
+    /// A failure carries a short reason, such as "Deepgram failed.".
     ///
     /// - Parameters:
     ///   - result: how the dictation ended, which is pasted, copied, cancelled, or failed
@@ -187,12 +184,11 @@ final class Dictation {
         meterTimer = nil
         target = nil
         phase = result
-        if case .failed = result { NSSound.beep() }
     }
 
-    /// Feeds the microphone level to the overlay, 20 times a second.
+    /// Reports the microphone level through `onLevel`, 20 times a second.
     private func sampleMeter() {
         guard phase == .recording else { return }
-        overlay.push(level: recorder.level)
+        onLevel?(mac.level())
     }
 }

@@ -63,7 +63,7 @@ final class Keyboard {
     /// - Parameters:
     ///   - type: what kind of event the tap received
     ///   - event: the event itself
-    private func handle(_ type: CGEventType, _ event: CGEvent) {
+    func handle(_ type: CGEventType, _ event: CGEvent) {
         switch type {
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
             // Forget any press in progress and resume, because macOS paused the tap
