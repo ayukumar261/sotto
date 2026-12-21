@@ -24,7 +24,8 @@ public struct Anthropic: Cleaner {
         no, Wednesday" becomes "Let's meet Wednesday."
         - Remove filler words, false starts, and accidental repeats.
         - Fix punctuation, capitalization, and small grammar slips.
-        - Write numbers, dates, times, and amounts the way they are usually typed, such as "25" or "3 pm".
+        - Write numbers, dates, times, and amounts the way they are usually typed, such as "25" or \
+        "3 pm". Write a percentage with the % sign, such as "30%".
         - Start a new paragraph where a long dictation moves to a new topic.
 
         Keep everything else as spoken. Don't reword, summarize, add anything, or change the tone.
