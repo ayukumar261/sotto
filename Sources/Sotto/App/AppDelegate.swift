@@ -1,15 +1,20 @@
 // Apple
 import AppKit
 
+// Internal
+import SottoCore
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = SettingsStore()
     private let login = Login()
     private let keyboard = Keyboard()
+    private let overlay = Overlay()
     private var permissions: Permissions?
+    private var dictation: Dictation?
     private var settingsWindow: SettingsWindow?
 
-    /// Builds Sotto's parts at launch and connects them.
+    /// Builds Sotto's parts at launch and connects them, without holding any dictation logic itself.
     func applicationDidFinishLaunching(_: Notification) {
         // Appear in the Dock, with a main menu for standard shortcuts
         NSApp.setActivationPolicy(.regular)
@@ -17,13 +22,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Create the parts
         let permissions = Permissions(keyboard: keyboard)
+        let dictation = Dictation(
+            settings: settings,
+            permissions: permissions,
+            transcriber: Deepgram(),
+            cleaner: Anthropic(),
+            overlay: overlay
+        )
         let settingsWindow = SettingsWindow(
             settings: settings,
             permissions: permissions,
             login: login
         )
 
+        // Route events between them
+        keyboard.onTap = { [weak dictation] in dictation?.toggle() }
+        keyboard.onEscape = { [weak dictation] in dictation?.cancel() }
+        dictation.onNeedsSettings = { [weak self] in self?.showSettings() }
+
         self.permissions = permissions
+        self.dictation = dictation
         self.settingsWindow = settingsWindow
 
         // Open at login from now on, unless the user has turned that off
@@ -41,8 +59,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
-    /// Stops the permission checks before the app quits.
+    /// Stops any dictation and the permission checks before the app quits.
     func applicationWillTerminate(_: Notification) {
+        dictation?.shutdown()
         permissions?.stopMonitoring()
     }
 
