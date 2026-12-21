@@ -10,15 +10,15 @@ import Testing
 extension NetworkTests {
     @Suite("Anthropic")
     struct AnthropicTests {
-        @Test("Asks Haiku 5.5 for one reply, with thinking off and no sampling settings")
+        @Test("Asks Sonnet 5.5 for one reply, with adaptive thinking and no sampling settings")
         func requestBody() throws {
             let context = Context(windowTitle: "Corbyn AI")
             let request = try Anthropic.request(transcript: "Hello Corbin.", context: context, apiKey: "key")
             let json = try body(of: request)
 
-            #expect(json["model"] as? String == "claude-haiku-5-5")
+            #expect(json["model"] as? String == "claude-sonnet-5-5")
             #expect(json["system"] as? String == Anthropic.system)
-            #expect(json["thinking"] as? [String: String] == ["type": "disabled"])
+            #expect(json["thinking"] as? [String: String] == ["type": "adaptive"])
             #expect(json["temperature"] == nil)
             let messages = try #require(json["messages"] as? [[String: String]])
             let expected = Anthropic.message(transcript: "Hello Corbin.", context: context)
@@ -35,14 +35,11 @@ extension NetworkTests {
             #expect(prompt.trimmingCharacters(in: .newlines) == Anthropic.system)
         }
 
-        @Test(
-            "Lets longer transcripts use more output tokens, within limits",
-            arguments: [(10, 256), (1000, 1000), (20000, 8192)]
-        )
-        func outputLimit(length: Int, expected: Int) throws {
+        @Test("Leaves room for thinking with the same output limit for any transcript", arguments: [10, 1000, 20000])
+        func outputLimit(length: Int) throws {
             let transcript = String(repeating: "a", count: length)
             let request = try Anthropic.request(transcript: transcript, context: .empty, apiKey: "key")
-            #expect(try body(of: request)["max_tokens"] as? Int == expected)
+            #expect(try body(of: request)["max_tokens"] as? Int == 8192)
         }
 
         @Test("Joins the text blocks and skips any others")

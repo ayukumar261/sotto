@@ -4,10 +4,9 @@ import Foundation
 public struct Anthropic: Cleaner {
     // Constants
     private static let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
-    static let model = "claude-haiku-5-5"
+    static let model = "claude-sonnet-5-5"
     private static let version = "2026-10-21"
     private static let timeout: TimeInterval = 15
-    private static let minOutputTokens = 256
     private static let maxOutputTokens = 8192
     static let system = """
         You fix transcripts of dictation before they are pasted into another app.
@@ -76,10 +75,10 @@ public struct Anthropic: Cleaner {
         self.session = session
     }
 
-    /// Corrects one transcript with Claude Haiku 5.5, using what surrounds the cursor where it will be pasted.
+    /// Corrects one transcript with Claude Sonnet 5.5, using what surrounds the cursor where it will be pasted.
     ///
     /// The transcript is sent once, in one HTTPS request to Anthropic's Messages endpoint,
-    /// with thinking turned off for speed. The request gives up after `timeout` seconds. A failed request is
+    /// with adaptive thinking on. The request gives up after `timeout` seconds. A failed request is
     /// never retried, because Anthropic may already have billed it, and the dictation fails.
     ///
     /// - Parameters:
@@ -119,9 +118,8 @@ public struct Anthropic: Cleaner {
 
     /// Builds the request for one transcript.
     ///
-    /// The body names the model, the output token limit, the system prompt, one user message, and thinking set
-    /// to disabled. The output limit grows with the transcript, since a correction is about as long as what was
-    /// said, and a character is always more than a token.
+    /// The body names the model, the output token limit, the system prompt, one user message, and adaptive
+    /// thinking. The output limit is always `maxOutputTokens`, because thinking counts toward it.
     ///
     /// - Parameters:
     ///   - transcript: the speech-to-text result
@@ -132,10 +130,10 @@ public struct Anthropic: Cleaner {
     static func request(transcript: String, context: Context, apiKey: String) throws -> URLRequest {
         let body = Request(
             model: model,
-            maxTokens: min(maxOutputTokens, max(minOutputTokens, transcript.count)),
+            maxTokens: maxOutputTokens,
             system: system,
             messages: [.init(role: "user", content: message(transcript: transcript, context: context))],
-            thinking: .init(type: "disabled")
+            thinking: .init(type: "adaptive")
         )
         var request = URLRequest(url: endpoint, timeoutInterval: timeout)
         request.httpMethod = "POST"
