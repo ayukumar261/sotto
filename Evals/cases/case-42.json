@@ -1,12 +1,10 @@
 {
   "id": "case-42",
   "input": {
-    "transcript": "No rush, uh, no rush at all. I can wait till you're back.",
-    "appName": "Mail",
-    "windowTitle": "Re: Revised slides",
-    "textAfter": "\n\nOn Monday, Jules wrote:\n> Do you need the slides today? I'm away from my desk until Wednesday."
+    "transcript": "Happy birthday! Hope you have a, uh, a great day.",
+    "appName": "Instagram"
   },
   "expected": {
-    "output": ["No rush at all. I can wait till you're back."]
+    "output": ["Happy birthday! Hope you have a great day."]
   }
 }
